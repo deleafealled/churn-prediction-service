@@ -1,0 +1,13 @@
+.venv/
+/data/
+catboost_info/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+*.log
+.DS_Store
+Thumbs.db
