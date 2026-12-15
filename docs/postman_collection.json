@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "Churn Prediction Service API",
+    "_postman_id": "c4f8e1a2-9d3b-4a77-b21e-5e6f7a8b9c0d",
+    "description": "Postman v2.1 collection for Customer Churn Prediction Service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Predict Single Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_ref\": \"cust-1001\",\n  \"gender\": \"Female\",\n  \"SeniorCitizen\": 0,\n  \"Partner\": \"Yes\",\n  \"Dependents\": \"No\",\n  \"tenure\": 3,\n  \"PhoneService\": \"Yes\",\n  \"MultipleLines\": \"No\",\n  \"InternetService\": \"Fiber optic\",\n  \"OnlineSecurity\": \"No\",\n  \"OnlineBackup\": \"No\",\n  \"DeviceProtection\": \"No\",\n  \"TechSupport\": \"No\",\n  \"StreamingTV\": \"Yes\",\n  \"StreamingMovies\": \"Yes\",\n  \"Contract\": \"Month-to-month\",\n  \"PaperlessBilling\": \"Yes\",\n  \"PaymentMethod\": \"Electronic check\",\n  \"MonthlyCharges\": 89.5,\n  \"TotalCharges\": 268.5\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": ["{{base_url}}"],
+          "path": ["predict"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Predict Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"customer_ref\": \"cust-1002\",\n      \"gender\": \"Male\",\n      \"SeniorCitizen\": 0,\n      \"Partner\": \"Yes\",\n      \"Dependents\": \"Yes\",\n      \"tenure\": 48,\n      \"PhoneService\": \"Yes\",\n      \"MultipleLines\": \"Yes\",\n      \"InternetService\": \"DSL\",\n      \"OnlineSecurity\": \"Yes\",\n      \"OnlineBackup\": \"Yes\",\n      \"DeviceProtection\": \"Yes\",\n      \"TechSupport\": \"Yes\",\n      \"StreamingTV\": \"No\",\n      \"StreamingMovies\": \"No\",\n      \"Contract\": \"Two year\",\n      \"PaperlessBilling\": \"No\",\n      \"PaymentMethod\": \"Bank transfer (automatic)\",\n      \"MonthlyCharges\": 64.2,\n      \"TotalCharges\": 3081.6\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/predict/batch",
+          "host": ["{{base_url}}"],
+          "path": ["predict", "batch"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Predictions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/predictions?limit=20&offset=0",
+          "host": ["{{base_url}}"],
+          "path": ["predictions"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actual_churn\": true,\n  \"comment\": \"Customer cancelled subscription next month\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/predictions/1/feedback",
+          "host": ["{{base_url}}"],
+          "path": ["predictions", "1", "feedback"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Analytics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/analytics",
+          "host": ["{{base_url}}"],
+          "path": ["analytics"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
